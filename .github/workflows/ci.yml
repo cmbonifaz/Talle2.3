@@ -1,4 +1,4 @@
-name: CI - Backend Persona
+name: CI - Backend Persona y Rol
 on:
   push:
     branches: [desarrollo, pruebas, main]
@@ -24,15 +24,15 @@ jobs:
           cache-dependency-path: 'backend/package-lock.json'
       - name: Instalar dependencias
         run: npm ci
-      - name: Pruebas unitarias y cobertura de PersonaService
-        run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
+      - name: Pruebas unitarias y cobertura de PersonaService y RolService
+        run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts --collectCoverageFrom=src/rol/rol.service.ts
       - name: Compilar backend NestJS
         run: npm run build
       - name: Guardar reporte de cobertura
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cobertura-persona
+          name: cobertura-persona-rol
           path: backend/coverage/
           if-no-files-found: warn
   integracion-postgresql:
@@ -77,5 +77,5 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Ejecutar pruebas de integracion
+      - name: Ejecutar pruebas de integracion (Persona y Rol)
         run: npm run test:integration
