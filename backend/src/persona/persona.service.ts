@@ -12,7 +12,7 @@ export class PersonaService {
   constructor(
     @InjectRepository(Persona)
     private readonly personaRepository: Repository<Persona>,
-  ) {}
+  ) { }
 
   async create(createPersonaDto: CreatePersonaDto): Promise<Persona> {
     const persona = this.personaRepository.create(createPersonaDto);
