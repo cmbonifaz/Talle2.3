@@ -1,11 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { PersonaService } from './persona.service';
-import { jest, describe, beforeEach, it, expect } from '@jest/globals';
-import { NotFoundException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Persona } from './entities/persona.entity';
-import { CreatePersonaDto } from './dto/create-persona.dto';
-import { UpdatePersonaDto } from './dto/update-persona.dto';
 
 describe('PersonaService', () => {
   let service: PersonaService;
@@ -38,7 +34,7 @@ describe('PersonaService', () => {
     };
 
     const module: TestingModule = await Test.createTestingModule({
-      providers: [PersonaService, { provide: getRepositoryToken(Persona), useValue: repo }],
+      providers: [PersonaService, { provide: getRepositoryToken(Persona), useValue: {} }],
     }).compile();
 
     service = module.get<PersonaService>(PersonaService);
