@@ -80,6 +80,7 @@ jobs:
       - name: Ejecutar pruebas de integracion (Persona y Rol)
         run: npm run test:integration
   integrar-auth:
+    needs: integracion-postgresql
     name: Integración HTTP con PostgreSQL (Lab 04)
     runs-on: ubuntu-latest
     defaults:
